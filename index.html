@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Course Hours Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Project Hours Tracker</h1>
+            <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+                🌙
+            </button>
+        </header>
+
+        <main>
+            <!-- Add Course Section -->
+            <section class="add-course-section">
+                <h2>Add New Project</h2>
+                <form id="courseForm">
+                    <input type="text" id="courseName" placeholder="Project Name" required>
+                    <input type="text" id="courseCode" placeholder="Project Code (optional)">
+                    <button type="submit" class="btn-primary">Add Project</button>
+                </form>
+            </section>
+
+            <!-- Log Hours Section -->
+            <section class="log-hours-section">
+                <h2>Log Hours</h2>
+                <form id="hoursForm">
+                    <select id="courseSelect" required>
+                        <option value="">Select a project</option>
+                    </select>
+                    <div class="hours-input-group">
+                        <div class="time-display-wrapper">
+                            <input type="number" id="hoursInput" placeholder="0" step="1" min="0" max="23" required>
+                            <span class="time-separator">:</span>
+                            <input type="number" id="minutesInput" placeholder="00" step="15" min="0" max="59" required>
+                            <span class="time-label">h:min</span>
+                        </div>
+                        <div class="quick-time-buttons">
+                            <button type="button" class="btn-quick-time" data-minutes="15">+15min</button>
+                            <button type="button" class="btn-quick-time" data-minutes="30">+30min</button>
+                            <button type="button" class="btn-quick-time" data-minutes="60">+1h</button>
+                        </div>
+                    </div>
+                    <input type="date" id="dateInput" required>
+                    <textarea id="notesInput" placeholder="Notes (optional)" rows="2"></textarea>
+                    <div class="photo-upload-section">
+                        <label for="photoInput" class="photo-upload-label">
+                            📷 Add Photos (optional)
+                        </label>
+                        <input type="file" id="photoInput" accept="image/*" multiple>
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+                    <button type="submit" class="btn-primary">Log Hours</button>
+                </form>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <h2>Project Statistics</h2>
+                <div id="statsContainer"></div>
+            </section>
+
+            <!-- Course Details Section -->
+            <section class="details-section">
+                <h2>Detailed Logs</h2>
+                <div class="filter-controls">
+                    <select id="filterCourse">
+                        <option value="">All Projects</option>
+                    </select>
+                    <button id="exportBtn" class="btn-secondary">Export Data</button>
+                </div>
+                <div id="logsContainer"></div>
+            </section>
+
+            <!-- Total Summary Section -->
+            <section class="summary-section">
+                <h2>Overall Summary</h2>
+                <div class="summary-cards">
+                    <div class="summary-card total-hours">
+                        <div class="summary-label">Total Hours Worked</div>
+                        <div class="summary-value" id="totalHoursDisplay">0h 0min</div>
+                    </div>
+                    <div class="summary-card total-credits">
+                        <div class="summary-label">Credits Earned (opintopiste)</div>
+                        <div class="summary-value" id="totalCreditsDisplay">0 op</div>
+                        <div class="summary-note">27h = 1 op</div>
+                    </div>
+                    <div class="summary-card project-breakdown">
+                        <div class="summary-label">Hours by Project</div>
+                        <div id="projectBreakdownDisplay" class="project-breakdown-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
